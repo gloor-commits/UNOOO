@@ -1,0 +1,393 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: white;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.room-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+#copyRoom {
+    background: #4CAF50;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#copyRoom:hover {
+    background: #45a049;
+    transform: scale(1.1);
+}
+
+/* Controles */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.player-section input {
+    padding: 15px 20px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 50px;
+    outline: none;
+    width: 200px;
+    background: rgba(255,255,255,0.9);
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+
+#joinBtn, #createRoomBtn {
+    background: #FF6B6B;
+    color: white;
+}
+
+#joinBtn:hover, #createRoomBtn:hover {
+    background: #FF5252;
+    transform: translateY(-2px);
+}
+
+/* Game Board */
+.game-board {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    height: calc(100vh - 250px);
+}
+
+.table {
+    position: relative;
+    height: 300px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.discard-pile {
+    position: relative;
+    width: 120px;
+    height: 180px;
+}
+
+.deck {
+    width: 100px;
+    height: 150px;
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 4px solid rgba(255,255,255,0.2);
+}
+
+.deck:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.action-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: #2196F3;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.2em;
+}
+
+/* Jugadores */
+.players-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+}
+
+.player-card {
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    min-width: 120px;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+}
+
+.player-card.active {
+    border-color: #FFD700;
+    background: rgba(255,215,0,0.3);
+    transform: scale(1.1);
+}
+
+.player-card.your-turn {
+    box-shadow: 0 0 30px #FFD700;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 30px #FFD700; }
+    50% { box-shadow: 0 0 50px #FFD700; }
+    100% { box-shadow: 0 0 30px #FFD700; }
+}
+
+/* Mano del jugador */
+.hand-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.hand-stats {
+    display: flex;
+    gap: 10px;
+}
+
+.uno-btn {
+    background: #FFEB3B;
+    color: #D32F2F;
+    font-weight: bold;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.5; }
+}
+
+.hand {
+    display: flex;
+    gap: 8px;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 20px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.card {
+    width: 80px;
+    height: 120px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    font-weight: bold;
+    user-select: none;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.card.playable {
+    box-shadow: 0 0 20px #4CAF50;
+    border: 3px solid #4CAF50;
+}
+
+.card.red { background: linear-gradient(145deg, #ff416c, #ff4b2b); color: white; }
+.card.blue { background: linear-gradient(145deg, #40739e, #2d5573); color: white; }
+.card.green { background: linear-gradient(145deg, #56ab2f, #a8e6cf); color: white; }
+.card.yellow { background: linear-gradient(145deg, #f7971e, #ffd200); color: #333; }
+.card.wild { background: linear-gradient(145deg, #8e44ad, #9b59b6); color: white; }
+
+.card .number {
+    font-size: 2em;
+    margin: 10px 0;
+}
+
+.card .symbol {
+    font-size: 1.5em;
+}
+
+/* Chat */
+.chat-section {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+}
+
+.chat {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.chat-messages {
+    height: 300px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 15px;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+#chatInput {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 25px;
+    outline: none;
+    background: rgba(255,255,255,0.9);
+}
+
+#sendMsg {
+    background: #2196F3;
+    color: white;
+    width: 50px;
+    border-radius: 50%;
+}
+
+/* Voz y Stickers */
+.voice-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 80px;
+}
+
+.voice-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #4CAF50;
+    color: white;
+    font-size: 1.5em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.voice-btn.recording {
+    background: #f44336;
+    animation: pulse-mic 1s infinite;
+}
+
+@keyframes pulse-mic {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.stickers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sticker-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    transition: all 0.3s;
+}
+
+.sticker-btn:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .player-section input {
+        width: 250px;
+    }
+    
+    .players-container {
+        justify-content: center;
+    }
+    
+    .chat-section {
+        flex-direction: column;
+    }
+}
