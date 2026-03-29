@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO Online - Hasta 12 Jugadores</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-cards"></i> UNO Online</h1>
+            <div class="room-info">
+                <span id="roomCode">Sala: Creada</span>
+                <button id="copyRoom" title="Copiar código de sala"><i class="fas fa-copy"></i></button>
+            </div>
+        </header>
+
+        <!-- Controles principales -->
+        <div class="controls">
+            <div class="player-section">
+                <input type="text" id="username" placeholder="Tu nombre" maxlength="15">
+                <button id="joinBtn">Unirse</button>
+                <button id="createRoomBtn">Crear Sala</button>
+            </div>
+            <div class="game-status" id="gameStatus" style="display: none;">
+                <span id="currentPlayer"></span>
+                <span id="unoAlert"></span>
+            </div>
+        </div>
+
+        <!-- Tablero principal -->
+        <div class="game-board" id="gameBoard" style="display: none;">
+            <!-- Mesa central -->
+            <div class="table">
+                <div class="discard-pile" id="discardPile">
+                    <div class="card" id="topCard"></div>
+                </div>
+                <div class="deck" id="deck">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <button class="action-btn" id="drawBtn" title="Robar carta">
+                    <i class="fas fa-hand-paper"></i>
+                </button>
+            </div>
+
+            <!-- Jugadores -->
+            <div class="players-container" id="playersContainer"></div>
+
+            <!-- Mano del jugador -->
+            <div class="hand-container">
+                <div class="hand-stats">
+                    <button id="unoBtn" class="uno-btn" style="display: none;" title="¡UNO!">
+                        <i class="fas fa-exclamation-triangle"></i> ¡UNO!
+                    </button>
+                </div>
+                <div class="hand" id="hand"></div>
+            </div>
+        </div>
+
+        <!-- Chat y Voz -->
+        <div class="chat-section" id="chatSection" style="display: none;">
+            <div class="chat">
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Escribe un mensaje...">
+                    <button id="sendMsg"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            <div class="voice-controls">
+                <button id="voiceBtn" class="voice-btn">
+                    <i class="fas fa-microphone" id="voiceIcon"></i>
+                </button>
+                <div class="stickers">
+                    <button class="sticker-btn" data-sticker="😂">😂</button>
+                    <button class="sticker-btn" data-sticker="👍">👍</button>
+                    <button class="sticker-btn" data-sticker="❤️">❤️</button>
+                    <button class="sticker-btn" data-sticker="🎉">🎉</button>
+                    <button class="sticker-btn" data-sticker="😎">😎</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
